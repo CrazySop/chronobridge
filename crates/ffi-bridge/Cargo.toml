@@ -1,0 +1,13 @@
+[package]
+name = "ffi-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[dependencies]
+core-ports.workspace = true
+core-stream-bridge.workspace = true
+core-telemetry.workspace = true

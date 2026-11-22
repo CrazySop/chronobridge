@@ -1,0 +1,38 @@
+name: Differential FFI Oracle & Miri Strict-Provenance Gate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  c-oracle-differential-parity:
+    name: Worker-1 C++ .so Differential Parity (25k Sweep)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Compile Legacy C++ Ground-Truth Shared Object
+        run: |
+          g++ -std=c++17 -O2 -shared -fPIC -Wall -Wextra \
+            legacy-cpp/legacy_transport.cpp \
+            -o legacy-cpp/liblegacy_transport.so
+      - name: Run Workspace & 25k Differential FFI Parity Suite
+        env:
+          LEGACY_ORACLE_SO: ${{ github.workspace }}/legacy-cpp/liblegacy_transport.so
+          RUSTFLAGS: "-D warnings"
+        run: cargo test --workspace -- --nocapture
+
+  miri-strict-provenance:
+    name: Worker-2 Miri Strict-Provenance & Unaligned FFI Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: miri
+      - name: Execute Miri Strict-Provenance Check on ffi-bridge
+        env:
+          MIRIFLAGS: "-Zmiri-strict-provenance"
+        run: cargo +nightly miri test -p ffi-bridge -- --nocapture

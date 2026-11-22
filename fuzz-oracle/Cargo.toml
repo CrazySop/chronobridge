@@ -1,0 +1,9 @@
+[package]
+name = "fuzz-oracle"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+libloading.workspace = true
+ffi-bridge.workspace = true

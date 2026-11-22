@@ -1,0 +1,43 @@
+# 85-Module Legacy C/C++ -> 9-Crate Safe Rust Migration Queue
+total_translation_units: 85
+completed_units: 2
+queued_units: 83
+isolation_policy: "3-VM strict path lock (fuzz-oracle vs crates/*/src vs clients/)"
+
+batches:
+  - batch_id: "B01-wire-and-http206"
+    target_crates: ["core-stream-bridge", "core-telemetry", "ffi-bridge"]
+    modules:
+      - unit: "legacy_transport.cpp::legacy_parse_range"
+        status: "VERIFIED_PARITY"
+        gate: "25k differential sweep + Miri strict-provenance"
+      - unit: "legacy_transport.cpp::legacy_decode_frame_header"
+        status: "VERIFIED_PARITY"
+        gate: "13B #pragma pack(1) unaligned Miri check"
+      - unit: "multipart_byte_range_coalescer.cpp"
+        status: "QUEUED_DEVIN_BOT"
+        loc: 1840
+      - unit: "chunked_transfer_ring_cursor.cpp"
+        status: "QUEUED_DEVIN_BOT"
+        loc: 2190
+      - unit: "zero_copy_iovec_splice.cpp"
+        status: "QUEUED_DEVIN_BOT"
+        loc: 1620
+
+  - batch_id: "B02-slab-arena-and-backpressure"
+    target_crates: ["core-memory", "core-bus"]
+    queued_translation_units: 22
+    estimated_loc: 38400
+    status: "QUEUED_DEVIN_BOT"
+
+  - batch_id: "B03-mux-demux-and-fec-recovery"
+    target_crates: ["core-telemetry", "core-extensions"]
+    queued_translation_units: 31
+    estimated_loc: 52900
+    status: "QUEUED_DEVIN_BOT"
+
+  - batch_id: "B04-client-abi-and-session-state"
+    target_crates: ["ffi-bridge", "desktop-runner"]
+    queued_translation_units: 27
+    estimated_loc: 41600
+    status: "QUEUED_DEVIN_BOT"
