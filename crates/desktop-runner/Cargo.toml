@@ -11,4 +11,6 @@ core-ports.workspace = true
 core-memory.workspace = true
 core-bus.workspace = true
 core-stream-bridge.workspace = true
+core-telemetry.workspace = true
+core-extensions.workspace = true
 ffi-bridge.workspace = true
