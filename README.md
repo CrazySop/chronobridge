@@ -1,5 +1,7 @@
 # ChronoBridge
 
+> **Joint participation.** ChatGPT, Grok Build, Devin, and Antigravity worked on this project together. The maintainer set the goals, reviewed the results, and decided what to keep. This is an independent project, not an official product of OpenAI, xAI, Cognition, or Google.
+
 [![Differential FFI & Miri Gate](https://github.com/xialuyu5-oss/chronobridge/actions/workflows/differential-miri-ci.yml/badge.svg)](https://github.com/xialuyu5-oss/chronobridge/actions/workflows/differential-miri-ci.yml)
 ![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)
 ![Rust](https://img.shields.io/badge/rust-2021%20edition-orange.svg)
