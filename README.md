@@ -1,12 +1,18 @@
 # ChronoBridge
 
-> **Joint participation.** ChatGPT, Grok Build, Devin, and Antigravity worked on this project together. The maintainer set the goals, reviewed the results, and decided what to keep. This is an independent project, not an official product of OpenAI, xAI, Cognition, or Google.
+**English** | [日本語](docs/README.ja.md) | [简体中文](docs/README.zh-CN.md) | [Deutsch](docs/README.de.md)　·　**[Project overview ↗](https://crazysop.github.io/projects/chronobridge/)**
 
-[![Differential FFI & Miri Gate](https://github.com/xialuyu5-oss/chronobridge/actions/workflows/differential-miri-ci.yml/badge.svg)](https://github.com/xialuyu5-oss/chronobridge/actions/workflows/differential-miri-ci.yml)
+`Research` · Rust · C++ · FFI
+
+**Compare a C++ transport engine with its Rust replacement before migrating each component.**
+
+The workspace compares outputs across FFI. A separate CI job runs Miri on the Rust bridge, not on the entire C++ engine.
+
+[CI checks](.github/workflows/differential-miri-ci.yml)
+
+[![Differential FFI & Miri Gate](https://github.com/CrazySop/chronobridge/actions/workflows/differential-miri-ci.yml/badge.svg)](https://github.com/CrazySop/chronobridge/actions/workflows/differential-miri-ci.yml)
 ![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)
 ![Rust](https://img.shields.io/badge/rust-2021%20edition-orange.svg)
-
-**English** | [日本語](docs/README.ja.md) | [简体中文](docs/README.zh-CN.md) | [Deutsch](docs/README.de.md)
 
 ---
 
@@ -61,10 +67,10 @@ Each of the **85 legacy C/C++ translation units** tracked in [`legacy-cpp/MIGRAT
 
 ## 3. Caught in CI: Real FFI Regression Evidence
 
-- **Naive Single-Agent Port (Failing Run [#45010001373](https://github.com/xialuyu5-oss/chronobridge/actions/runs/45010001373))**:
+- **Naive Single-Agent Port (Failing Run [#45010001373](https://github.com/CrazySop/chronobridge/actions/runs/45010001373))**:
   - `Worker-2 Miri Gate` caught unaligned pointer projection on the 13-byte packed wire frame (`error: Undefined Behavior: accessing memory based on pointer with alignment 1, but alignment 8 is required`).
   - `Worker-1 Differential Suite` caught non-unwinding panic abort (`SIGABRT`) across `extern "C"`.
-- **Hardened Fix (Passing Run [#45010175283](https://github.com/xialuyu5-oss/chronobridge/actions/runs/45010175283))**:
+- **Hardened Fix (Passing Run [#45010175283](https://github.com/CrazySop/chronobridge/actions/runs/45010175283))**:
   - Enforced `#[repr(C, packed)]` + `core::ptr::read_unaligned` + `std::panic::catch_unwind` across 25,000 mutated `libloading` differential inputs and strict-provenance Miri checks.
 
 ## 4. Workspace Structure (9 Crates)
@@ -94,3 +100,7 @@ cargo test --workspace
 # 2. Run Nightly Miri with strict pointer provenance on the FFI boundary
 MIRIFLAGS="-Zmiri-strict-provenance" cargo +nightly miri test -p ffi-bridge
 ```
+
+---
+
+> **Joint participation.** ChatGPT, Grok Build, Devin, and Antigravity worked on this project together. The maintainer set the goals, reviewed the results, and decided what to keep. This is an independent project, not an official product of OpenAI, xAI, Cognition, or Google.

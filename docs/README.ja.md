@@ -1,10 +1,16 @@
 # ChronoBridge（クロノブリッジ）
 
-> **共同参加。** このプロジェクトは ChatGPT、Grok Build、Devin、Antigravity が共同で参加して作られています。メンテナーが目標を定め、結果を確認し、採用を決めています。OpenAI、xAI、Cognition、Google の公式製品ではありません。
+[English](../README.md) | **日本語** | [简体中文](README.zh-CN.md) | [Deutsch](README.de.md)　·　**[プロジェクト紹介 ↗](https://crazysop.github.io/projects/chronobridge/?lang=ja)**
 
-[![Differential FFI & Miri Gate](https://github.com/xialuyu5-oss/chronobridge/actions/workflows/differential-miri-ci.yml/badge.svg)](https://github.com/xialuyu5-oss/chronobridge/actions/workflows/differential-miri-ci.yml)
+`研究用` · Rust · C++ · FFI
 
-[English](../README.md) | **日本語** | [简体中文](README.zh-CN.md) | [Deutsch](README.de.md)
+**同じ入力で C++ と Rust の転送処理を比較し、部品ごとに移植します。**
+
+FFI 経由で出力を比較し、CI で Rust のブリッジ部分を Miri で検査します。C++ 全体の検証ではありません。
+
+[CI の検査内容](../.github/workflows/differential-miri-ci.yml)
+
+[![Differential FFI & Miri Gate](https://github.com/CrazySop/chronobridge/actions/workflows/differential-miri-ci.yml/badge.svg)](https://github.com/CrazySop/chronobridge/actions/workflows/differential-miri-ci.yml)
 
 ---
 
@@ -32,10 +38,10 @@
 
 ## 3. CI による実測エビデンス（検出された FFI バグと修正結果）
 
-- **単一エージェントによる素朴な移植（失敗 CI Run [#45010001373](https://github.com/xialuyu5-oss/chronobridge/actions/runs/45010001373)）**：
+- **単一エージェントによる素朴な移植（失敗 CI Run [#45010001373](https://github.com/CrazySop/chronobridge/actions/runs/45010001373)）**：
   - `Worker-2 Miri Gate` が 13 バイト packed フレームに対するアライメント違反 UB（`accessing memory based on pointer with alignment 1, but alignment 8 is required`）を検出。
   - `Worker-1 Differential Suite` が `extern "C"` 境界での `SIGABRT` クラッシュを検出。
-- **修正後の堅牢な実装（成功 CI Run [#45010175283](https://github.com/xialuyu5-oss/chronobridge/actions/runs/45010175283)）**：
+- **修正後の堅牢な実装（成功 CI Run [#45010175283](https://github.com/CrazySop/chronobridge/actions/runs/45010175283)）**：
   - `#[repr(C, packed)]` + `core::ptr::read_unaligned` + `std::panic::catch_unwind` を徹底し、25,000 件の C++ `.so` 差分スイープおよび厳格な Miri 検証をすべてクリア。
 
 ## 4. ワークスペース構成（全 9 クレート）
@@ -63,3 +69,7 @@ cargo test --workspace
 
 MIRIFLAGS="-Zmiri-strict-provenance" cargo +nightly miri test -p ffi-bridge
 ```
+
+---
+
+> **共同参加。** このプロジェクトは ChatGPT、Grok Build、Devin、Antigravity が共同で参加して作られています。メンテナーが目標を定め、結果を確認し、採用を決めています。OpenAI、xAI、Cognition、Google の公式製品ではありません。

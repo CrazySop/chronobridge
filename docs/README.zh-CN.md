@@ -1,10 +1,16 @@
 # ChronoBridge
 
-> **共同参与。** 本项目由 ChatGPT、Grok Build、Devin 与 Antigravity 共同参与完成。维护者设定目标、审阅结果，并决定最终取舍。这是独立项目，并非 OpenAI、xAI、Cognition 或 Google 的官方产品。
+[English](../README.md) | [日本語](README.ja.md) | **简体中文** | [Deutsch](README.de.md)　·　**[项目展示页 ↗](https://crazysop.github.io/projects/chronobridge/?lang=zh-CN)**
 
-[![Differential FFI & Miri Gate](https://github.com/xialuyu5-oss/chronobridge/actions/workflows/differential-miri-ci.yml/badge.svg)](https://github.com/xialuyu5-oss/chronobridge/actions/workflows/differential-miri-ci.yml)
+`研究项目` · Rust · C++ · FFI
 
-[English](../README.md) | [日本語](README.ja.md) | **简体中文** | [Deutsch](README.de.md)
+**把同一批输入交给 C++ 和 Rust 两套传输引擎，比对结果后再逐步迁移。**
+
+工作区通过 FFI 比较输出；CI 单独用 Miri 检查 Rust 桥接层，不代表验证了整个 C++ 引擎。
+
+[验证流程](../.github/workflows/differential-miri-ci.yml)
+
+[![Differential FFI & Miri Gate](https://github.com/CrazySop/chronobridge/actions/workflows/differential-miri-ci.yml/badge.svg)](https://github.com/CrazySop/chronobridge/actions/workflows/differential-miri-ci.yml)
 
 ---
 
@@ -32,10 +38,10 @@
 
 ## 3. GitHub Actions 真实抓虫与修复记录
 
-- **单 Agent 初版移植（红灯抓虫记录 [#45010001373](https://github.com/xialuyu5-oss/chronobridge/actions/runs/45010001373)）**：
+- **单 Agent 初版移植（红灯抓虫记录 [#45010001373](https://github.com/CrazySop/chronobridge/actions/runs/45010001373)）**：
   - `Worker-2 Miri Gate` 当场捕获 13 字节紧凑帧头未对齐访问 UB（`error: Undefined Behavior: accessing memory based on pointer with alignment 1, but alignment 8 is required`）。
   - `Worker-1 Differential Suite` 捕获跨 `extern "C"` 边界非展开恐慌导致的 `SIGABRT` 崩溃。
-- **加固修复版本（绿灯通过记录 [#45010175283](https://github.com/xialuyu5-oss/chronobridge/actions/runs/45010175283)）**：
+- **加固修复版本（绿灯通过记录 [#45010175283](https://github.com/CrazySop/chronobridge/actions/runs/45010175283)）**：
   - 引入 `#[repr(C, packed)]` + `core::ptr::read_unaligned` + `std::panic::catch_unwind`，100% 通过 25,000 次 C++ `.so` 双端差分轰炸与 Miri 严格指针溯源门禁。
 
 ## 4. 九模块工作区结构（9 Crates）
@@ -63,3 +69,7 @@ cargo test --workspace
 
 MIRIFLAGS="-Zmiri-strict-provenance" cargo +nightly miri test -p ffi-bridge
 ```
+
+---
+
+> **共同参与。** 本项目由 ChatGPT、Grok Build、Devin 与 Antigravity 共同参与完成。维护者设定目标、审阅结果，并决定最终取舍。这是独立项目，并非 OpenAI、xAI、Cognition 或 Google 的官方产品。
